@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Temple Hub – Sacred Spaces, Ancient Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8960C;
+    --gold-light: #F0C040;
+    --gold-pale: #FFF5CC;
+    --deep-maroon: #2B0A0A;
+    --maroon: #5C1010;
+    --saffron: #E07010;
+    --saffron-light: #F5A030;
+    --cream: #FDF6E3;
+    --stone: #D6C49C;
+    --dark-stone: #8B7355;
+    --text-dark: #1A0A00;
+    --text-mid: #4A2F10;
+    --shadow-gold: rgba(200,150,12,0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Ornamental border pattern ── */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg,
+      var(--gold) 0px, var(--gold) 8px,
+      var(--saffron) 8px, var(--saffron) 16px,
+      var(--gold-light) 16px, var(--gold-light) 24px,
+      var(--saffron) 24px, var(--saffron) 32px
+    );
+    z-index: 1000;
+  }
+
+  /* ══ HEADER ══ */
+  header {
+    position: relative;
+    background: linear-gradient(160deg, var(--deep-maroon) 0%, var(--maroon) 55%, #7A1A08 100%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 0%, rgba(200,150,12,0.22) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 20 L50 20 L38 30 L43 45 L30 37 L17 45 L22 30 L10 20 L25 20Z' fill='none' stroke='%23C8960C' stroke-width='0.4' opacity='0.18'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .header-om {
+    font-size: 3rem;
+    color: var(--gold-light);
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px var(--shadow-gold);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 20px var(--shadow-gold), 0 0 40px rgba(200,150,12,0.2); }
+    50% { text-shadow: 0 0 35px var(--shadow-gold), 0 0 70px rgba(200,150,12,0.35); }
+  }
+
+  .site-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6), 0 0 40px var(--shadow-gold);
+    line-height: 1.15;
+    position: relative;
+    z-index: 1;
+  }
+
+  .site-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    color: var(--stone);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 12px;
+    opacity: 0.9;
+    position: relative; z-index: 1;
+  }
+
+  .header-divider {
+    margin: 24px auto 0;
+    width: 320px;
+    max-width: 90%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--saffron-light), var(--gold), transparent);
+  }
+
+  /* ══ NAV ══ */
+  nav {
+    background: var(--deep-maroon);
+    border-bottom: 2px solid var(--gold);
+    position: sticky; top: 6px;
+    z-index: 999;
+  }
+
+  nav ul {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0; list-style: none;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  nav ul li a {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    padding: 14px 22px;
+    transition: color 0.25s, background 0.25s;
+    position: relative;
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; right: 50%;
+    height: 2px;
+    background: var(--gold-light);
+    transition: left 0.25s, right 0.25s;
+  }
+
+  nav ul li a:hover { color: var(--gold-light); background: rgba(200,150,12,0.08); }
+  nav ul li a:hover::after { left: 12%; right: 12%; }
+
+  /* ══ HERO BANNER ══ */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #1A0A00 0%, var(--maroon) 40%, #3D0D0D 70%, #1A0A00 100%);
+    padding: 80px 24px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23C8960C' stroke-width='0.5' opacity='0.12'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23C8960C' stroke-width='0.5' opacity='0.10'/%3E%3Cpath d='M50 10 L53 47 L90 50 L53 53 L50 90 L47 53 L10 50 L47 47Z' fill='none' stroke='%23E07010' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E") repeat;
+    opacity: 0.5;
+  }
+
+  /* Temple silhouette SVG */
+  .hero-temple-svg {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(700px, 100%); opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--gold-light);
+    text-shadow: 0 2px 30px rgba(0,0,0,0.8);
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    color: var(--stone);
+    max-width: 680px; margin: 0 auto 32px;
+    font-style: italic;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-maroon);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--saffron));
+    padding: 14px 36px;
+    text-decoration: none;
+    border-radius: 2px;
+    box-shadow: 0 4px 24px var(--shadow-gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--shadow-gold); }
+
+  /* ══ MAIN LAYOUT ══ */
+  .site-wrapper {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    padding: 56px 24px;
+  }
+
+  @media (max-width: 900px) {
+    .site-wrapper { grid-template-columns: 1fr; }
+  }
+
+  /* ══ SECTION HEADINGS ══ */
+  .section-heading {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--maroon);
+    position: relative;
+    padding-bottom: 14px;
+    margin-bottom: 32px;
+  }
+
+  .section-heading::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--saffron-light), transparent);
+  }
+
+  /* ══ FEATURED TEMPLE (big card) ══ */
+  .featured-card {
+    background: white;
+    border: 1px solid var(--stone);
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    margin-bottom: 48px;
+    overflow: hidden;
+    position: relative;
+    animation: fadein-up 0.7s ease both;
+  }
+
+  @keyframes fadein-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .featured-img {
+    width: 100%; height: 320px;
+    background: linear-gradient(135deg, var(--deep-maroon), var(--maroon) 40%, #7A2020);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .featured-img svg { width: 100%; height: 100%; }
+
+  .featured-label {
+    position: absolute; top: 18px; left: 18px;
+    background: var(--saffron);
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+  }
+
+  .featured-body { padding: 32px; }
+
+  .post-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--dark-stone);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .post-meta span { color: var(--saffron); }
+
+  .featured-body h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    color: var(--maroon);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .featured-body p { color: var(--text-mid); margin-bottom: 18px; }
+
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin: 24px 0;
+  }
+
+  .info-item {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+  }
+
+  .info-item .label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark-stone);
+  }
+
+  .info-item .value {
+    font-size: 1rem;
+    color: var(--maroon);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .read-more {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    text-decoration: none;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .read-more:hover { color: var(--maroon); }
+
+  /* ══ POST GRID ══ */
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    margin-bottom: 48px;
+  }
+
+  .post-card {
+    background: white;
+    border: 1px solid #E8D8B8;
+    border-top: 3px solid var(--saffron);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadein-up 0.6s ease both;
+  }
+
+  .post-card:nth-child(2) { animation-delay: 0.1s; }
+  .post-card:nth-child(3) { animation-delay: 0.2s; }
+  .post-card:nth-child(4) { animation-delay: 0.3s; }
+
+  .post-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+
+  .card-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .card-img svg { width: 100%; height: 100%; }
+
+  .card-body { padding: 22px; }
+  .card-body h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--maroon);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .card-body p { font-size: 0.95rem; color: var(--text-mid); }
+
+  /* ══ SIDEBAR ══ */
+  .sidebar > * + * { margin-top: 36px; }
+
+  .sidebar-widget {
+    background: white;
+    border: 1px solid #E8D8B8;
+    border-top: 3px solid var(--gold);
+    padding: 24px;
+  }
+
+  .widget-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #E8D8B8;
+  }
+
+  /* Search */
+  .search-bar {
+    display: flex; gap: 0;
+    border: 1px solid var(--stone);
+    overflow: hidden;
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 10px 14px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    border: none; outline: none;
+    background: var(--cream);
+    color: var(--text-dark);
+  }
+
+  .search-bar button {
+    background: var(--maroon);
+    border: none; cursor: pointer;
+    padding: 10px 16px;
+    color: var(--gold-light);
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .search-bar button:hover { background: var(--saffron); }
+
+  /* Popular posts */
+  .popular-list { list-style: none; }
+  .popular-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px dotted #E0D0B0;
+    font-size: 0.92rem;
+  }
+  .popular-list li:last-child { border-bottom: none; }
+  .pop-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    min-width: 24px;
+    line-height: 1.4;
+  }
+  .pop-title a { color: var(--maroon); text-decoration: none; }
+  .pop-title a:hover { color: var(--saffron); }
+  .pop-loc { font-size: 0.8rem; color: var(--dark-stone); font-style: italic; }
+
+  /* Categories */
+  .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-tag {
+    background: var(--gold-pale);
+    border: 1px solid var(--stone);
+    color: var(--maroon);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cat-tag:hover { background: var(--gold); color: white; }
+
+  /* Festival calendar */
+  .festival-list { list-style: none; }
+  .festival-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 8px 0; border-bottom: 1px dotted #E0D0B0;
+    font-size: 0.92rem;
+  }
+  .festival-list li:last-child { border-bottom: none; }
+  .fest-date {
+    background: var(--maroon);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    text-align: center;
+    min-width: 48px;
+    line-height: 1.5;
+  }
+
+  /* Quote widget */
+  .quote-widget {
+    background: linear-gradient(135deg, var(--deep-maroon), var(--maroon));
+    border: none;
+    padding: 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-widget::before {
+    content: '❝';
+    position: absolute; top: 10px; left: 14px;
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--stone);
+    line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+
+  .quote-source {
+    margin-top: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ══ TEMPLE DETAILS SECTION ══ */
+  .temple-detail-section { margin-bottom: 56px; }
+
+  .detail-tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 0; border-bottom: 2px solid var(--gold); }
+
+  .tab-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: none; border: none;
+    padding: 12px 20px;
+    color: var(--dark-stone);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s;
+  }
+  .tab-btn.active { color: var(--maroon); border-bottom-color: var(--saffron); }
+  .tab-btn:hover { color: var(--saffron); }
+
+  .tab-content { display: none; background: white; border: 1px solid #E8D8B8; border-top: none; padding: 28px; }
+  .tab-content.active { display: block; animation: fadein-up 0.4s ease; }
+
+  .tab-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--maroon);
+    margin-bottom: 14px;
+  }
+
+  .tab-content p, .tab-content li { color: var(--text-mid); margin-bottom: 10px; }
+  .tab-content ul { padding-left: 20px; }
+
+  .detail-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .detail-table th {
+    background: var(--maroon); color: var(--gold-light);
+    font-family: 'Cinzel', serif; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 10px 14px; text-align: left;
+  }
+  .detail-table td { padding: 10px 14px; border-bottom: 1px solid #EEE3CC; }
+  .detail-table tr:nth-child(even) td { background: var(--gold-pale); }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: var(--deep-maroon);
+    color: var(--stone);
+    padding: 56px 24px 24px;
+    margin-top: 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 1200px; margin: 0 auto 40px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(200,150,12,0.3);
+  }
+
+  .footer-col p, .footer-col a { font-size: 0.95rem; color: rgba(214,196,156,0.8); text-decoration: none; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { padding: 5px 0; }
+  .footer-col ul li a::before { content: '› '; color: var(--saffron); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(200,150,12,0.2);
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 12px;
+    font-size: 0.85rem;
+    color: rgba(214,196,156,0.5);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+  }
+
+  /* ══ RESPONSIVE ══ */
+  @media (max-width: 600px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .post-grid { grid-template-columns: 1fr; }
+    nav ul li a { padding: 12px 14px; font-size: 0.7rem; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <span class="header-om">ॐ</span>
+  <div class="site-title">Smart Temple Hub</div>
+  <div class="site-tagline">Sacred Spaces · Ancient Wisdom · Divine Knowledge</div>
+  <div class="header-divider"></div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#temples">Temples</a></li>
+    <li><a href="#south-india">South India</a></li>
+    <li><a href="#north-india">North India</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#festivals">Festivals</a></li>
+    <li><a href="#travel">Travel Guide</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <svg class="hero-temple-svg" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Temple silhouette -->
+    <polygon points="350,10 380,60 410,60 410,180 290,180 290,60 320,60" fill="white"/>
+    <polygon points="350,5 365,40 335,40" fill="white"/>
+    <rect x="300" y="130" width="100" height="50" fill="white"/>
+    <rect x="320" y="60" width="60" height="20" fill="white"/>
+    <!-- Side towers -->
+    <rect x="210" y="80" width="40" height="100" fill="white"/>
+    <polygon points="230,50 250,80 210,80" fill="white"/>
+    <rect x="450" y="80" width="40" height="100" fill="white"/>
+    <polygon points="470,50 490,80 450,80" fill="white"/>
+    <!-- Gopuram details -->
+    <rect x="340" y="110" width="20" height="30" rx="2" fill="rgba(0,0,0,0.3)"/>
+    <circle cx="350" cy="45" r="5" fill="rgba(0,0,0,0.3)"/>
+  </svg>
+  <div class="hero-content">
+    <h1>Explore India's Sacred Temples</h1>
+    <p>Dive into the history, mythology, architecture, and spiritual significance of thousands of ancient temples across India.</p>
+    <a href="#temples" class="hero-btn">Begin Your Sacred Journey</a>
+  </div>
+</section>
+
+<!-- ══ MAIN CONTENT ══ -->
+<div class="site-wrapper">
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- Featured Post -->
+    <section id="temples">
+      <h2 class="section-heading">Featured Temple</h2>
+
+      <article class="featured-card">
+        <div class="featured-img">
+          <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skyGrad" cx="50%" cy="0%" r="100%">
+                <stop offset="0%" stop-color="#2B0A0A"/>
+                <stop offset="100%" stop-color="#7A1A08"/>
+              </radialGradient>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F0C040"/>
+                <stop offset="100%" stop-color="#C8960C"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="320" fill="url(#skyGrad)"/>
+            <!-- Stars -->
+            <circle cx="100" cy="40" r="1.5" fill="#F0C040" opacity="0.7"/>
+            <circle cx="200" cy="20" r="1" fill="#F0C040" opacity="0.5"/>
+            <circle cx="600" cy="30" r="1.5" fill="#F0C040" opacity="0.6"/>
+            <circle cx="700" cy="50" r="1" fill="#F0C040" opacity="0.5"/>
+            <!-- Ground -->
+            <rect x="0" y="270" width="800" height="50" fill="#1A0A00"/>
+            <!-- Main Gopuram -->
+            <rect x="300" y="100" width="200" height="170" fill="url(#goldGrad)" opacity="0.9"/>
+            <!-- Gopuram tiers -->
+            <rect x="310" y="80" width="180" height="30" fill="#E07010" opacity="0.9"/>
+            <rect x="320" y="62" width="160" height="24" fill="#C8960C"/>
+            <rect x="332" y="46" width="136" height="20" fill="#E07010" opacity="0.9"/>
+            <rect x="344" y="32" width="112" height="18" fill="#C8960C"/>
+            <rect x="356" y="18" width="88" height="16" fill="#E07010" opacity="0.9"/>
+            <!-- Kalash (top) -->
+            <ellipse cx="400" cy="12" rx="20" ry="10" fill="#F0C040"/>
+            <rect x="396" y="2" width="8" height="12" fill="#F0C040"/>
+            <circle cx="400" cy="0" r="5" fill="#F0C040"/>
+            <!-- Gate -->
+            <rect x="370" y="200" width="60" height="70" rx="4" fill="#1A0A00"/>
+            <path d="M 370 200 Q 400 175 430 200" fill="#C8960C"/>
+            <!-- Side mandapas -->
+            <rect x="180" y="160" width="120" height="110" fill="#B8820A" opacity="0.85"/>
+            <rect x="185" y="145" width="110" height="20" fill="#C8960C"/>
+            <polygon points="240,120 295,145 185,145" fill="#E07010"/>
+            <rect x="500" y="160" width="120" height="110" fill="#B8820A" opacity="0.85"/>
+            <rect x="505" y="145" width="110" height="20" fill="#C8960C"/>
+            <polygon points="560,120 615,145 505,145" fill="#E07010"/>
+            <!-- Decorative windows -->
+            <circle cx="360" cy="140" r="12" fill="none" stroke="#FFF5CC" stroke-width="2" opacity="0.6"/>
+            <circle cx="440" cy="140" r="12" fill="none" stroke="#FFF5CC" stroke-width="2" opacity="0.6"/>
+            <!-- Flagpole -->
+            <rect x="398" y="268" width="4" height="60" fill="#C8960C"/>
+            <polygon points="402,272 430,280 402,288" fill="#E07010"/>
+            <!-- Lamps -->
+            <circle cx="160" cy="260" r="8" fill="#F0C040" opacity="0.8"/>
+            <circle cx="640" cy="260" r="8" fill="#F0C040" opacity="0.8"/>
+          </svg>
+          <div class="featured-label">✦ Featured</div>
+        </div>
+        <div class="featured-body">
+          <div class="post-meta">
+            <span>South India</span> · Andhra Pradesh · June 2025
+          </div>
+          <h2>Tirumala Venkateswara Temple — Tirupati</h2>
+          <p>Perched at an elevation of 853 metres on the Tirumala Hills, the Tirumala Venkateswara Temple is one of the richest and most visited religious sites on Earth. Dedicated to Lord Venkateswara — a form of Vishnu — it draws more than 80,000 pilgrims every single day, making it a living testament to unbroken devotion spanning centuries.</p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="label">Deity</div>
+              <div class="value">Lord Venkateswara (Vishnu)</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Location</div>
+              <div class="value">Tirupati, Andhra Pradesh</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Built</div>
+              <div class="value">~300 CE (expanded over centuries)</div>
+            </div>
+            <div class="info-item">
+              <div class="label">Architecture</div>
+              <div class="value">Dravidian (Nagara blend)</div>
+            </div>
+          </div>
+
+          <p>The main sanctum houses a black granite idol of Venkateswara adorned with jewels donated by devotees over millennia. The temple's annual income from offerings ranks among the highest of any religious institution in the world. The famous Brahmotsavam festival, held every year, draws millions.</p>
+
+          <a href="#" class="read-more">Read Full Article →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Temple Details Tabs -->
+    <section class="temple-detail-section" id="history">
+      <h2 class="section-heading">Temple Knowledge Base</h2>
+
+      <div class="detail-tabs">
+        <button class="tab-btn active" onclick="showTab('architecture')">Architecture</button>
+        <button class="tab-btn" onclick="showTab('rituals')">Rituals & Pujas</button>
+        <button class="tab-btn" onclick="showTab('timing')">Visiting Info</button>
+        <button class="tab-btn" onclick="showTab('mythology')">Mythology</button>
+      </div>
+
+      <div id="architecture" class="tab-content active">
+        <h3>Dravidian Temple Architecture</h3>
+        <p>South Indian temples are masterpieces of Dravidian architecture, characterised by towering Gopurams (gateway towers), mandapas (pillared halls), and the central Garbhagriha (sanctum sanctorum). Intricate stone carvings depict gods, celestial beings, dancers, and mythological narratives on every surface.</p>
+        <ul>
+          <li><strong>Gopuram</strong> — The ornate entrance tower, often rising 50–70 metres, covered with coloured stucco figures.</li>
+          <li><strong>Vimana</strong> — The tower directly above the sanctum sanctorum, smaller and more refined than the gopuram.</li>
+          <li><strong>Mandapa</strong> — The pillared hall used for gatherings, dance performances, and processionals.</li>
+          <li><strong>Garbhagriha</strong> — The innermost chamber housing the main deity; only priests may enter.</li>
+          <li><strong>Pradakshina Patha</strong> — The circumambulatory path around the sanctum for ritual circumambulation.</li>
+        </ul>
+      </div>
+
+      <div id="rituals" class="tab-content">
+        <h3>Daily Rituals & Pujas</h3>
+        <p>Temple worship follows a rigorous schedule rooted in ancient Agama Shastra texts. Each puja is performed by trained priests (archakas) who have studied the rituals for years.</p>
+        <table class="detail-table">
+          <thead>
+            <tr><th>Puja Name</th><th>Time</th><th>Significance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Thiruvanandal (Suprabhatam)</td><td>4:30 AM</td><td>Waking the deity with hymns</td></tr>
+            <tr><td>Vishwaroopa Darshanam</td><td>5:30 AM</td><td>First public view of the deity</td></tr>
+            <tr><td>Thomala Seva</td><td>6:30 AM</td><td>Adorning deity with flower garlands</td></tr>
+            <tr><td>Archana</td><td>Throughout day</td><td>Personalized puja with devotee names</td></tr>
+            <tr><td>Dolotsavam</td><td>Noon</td><td>Swinging ceremony for the deity</td></tr>
+            <tr><td>Ekanta Seva</td><td>9:30 PM</td><td>Putting deity to rest for the night</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="timing" class="tab-content">
+        <h3>Visitor Information</h3>
+        <p>Planning a temple visit requires understanding timings, dress codes, and facilities. Here is essential visitor information for major temples.</p>
+        <ul>
+          <li><strong>Dress Code:</strong> Traditional attire is preferred. Dhoti/veshti for men; saree or salwar kameez for women. Shorts and sleeveless tops are generally not permitted.</li>
+          <li><strong>Footwear:</strong> All footwear must be removed before entering the temple premises.</li>
+          <li><strong>Photography:</strong> Photography is usually prohibited inside the sanctum. Check rules at each temple.</li>
+          <li><strong>Online Booking:</strong> Most major temples offer online darshan ticket booking — highly recommended during festivals.</li>
+          <li><strong>Best Time to Visit:</strong> Early morning hours (6–9 AM) are typically less crowded and spiritually serene.</li>
+          <li><strong>Prasadam:</strong> Holy food distributed to devotees; accepting it with both hands is customary.</li>
+        </ul>
+      </div>
+
+      <div id="mythology" class="tab-content">
+        <h3>Mythology & Origin Stories</h3>
+        <p>Every temple is anchored in rich mythology recorded in the Puranas, Sthala Puranas (local histories), and Agamas. These stories explain why a deity chose a particular location and the miracles associated with it.</p>
+        <p><strong>Sthala Purana</strong> — Each temple has its own sacred narrative (sthala purana) describing how the site became holy. Lord Shiva or Vishnu is said to have appeared there, performed miracles, or granted boons to devotees.</p>
+        <p><strong>Kshetrapalaka</strong> — Every temple compound is guarded by a divine protector (kshetrapalaka) who maintains the sanctity of the space.</p>
+        <p>The stories of Tirupati tell how Lord Venkateswara borrowed money from Kubera (god of wealth) to marry Padmavathi, and devotees to this day offer donations to help repay this divine debt — a beautiful mythology that drives one of the largest religious economies on Earth.</p>
+      </div>
+    </section>
+
+    <!-- Post Grid -->
+    <section id="south-india">
+      <h2 class="section-heading">Explore More Temples</h2>
+      <div class="post-grid">
+
+        <!-- Card 1 -->
+        <article class="post-card">
+          <div class="card-img" style="background: linear-gradient(135deg,#1a0030,#4a0080);">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="180" fill="#1a0030"/>
+              <rect x="120" y="40" width="60" height="130" fill="#9040E0" opacity="0.8"/>
+              <rect x="128" y="25" width="44" height="20" fill="#B060F0" opacity="0.9"/>
+              <rect x="136" y="12" width="28" height="16" fill="#9040E0"/>
+              <polygon points="150,4 164,12 136,12" fill="#C080FF"/>
+              <rect x="60" y="90" width="50" height="80" fill="#7030C0" opacity="0.7"/>
+              <polygon points="85,70 110,90 60,90" fill="#9040E0" opacity="0.8"/>
+              <rect x="190" y="90" width="50" height="80" fill="#7030C0" opacity="0.7"/>
+              <polygon points="215,70 240,90 190,90" fill="#9040E0" opacity="0.8"/>
+              <rect x="138" y="120" width="24" height="50" fill="#0a0020"/>
+              <path d="M138 120 Q150 105 162 120" fill="#B060F0" opacity="0.7"/>
+              <circle cx="100" cy="155" r="5" fill="#FFD700" opacity="0.6"/>
+              <circle cx="200" cy="155" r="5" fill="#FFD700" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="post-meta"><span>Tamil Nadu</span> · 7th Century CE</div>
+            <h3>Meenakshi Amman Temple, Madurai</h3>
+            <p>A colossal temple complex dedicated to Goddess Meenakshi, featuring 14 ornate gopurams covered with thousands of colourful sculptures. One of India's most architecturally stunning temples.</p>
+            <br><a href="#" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="post-card">
+          <div class="card-img" style="background: linear-gradient(135deg,#003020,#006040);">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="180" fill="#002518"/>
+              <rect x="90" y="150" width="120" height="30" fill="#004030"/>
+              <!-- Island/water suggestion -->
+              <ellipse cx="150" cy="160" rx="140" ry="20" fill="#004040" opacity="0.5"/>
+              <!-- Temple on water -->
+              <rect x="115" y="80" width="70" height="80" fill="#20A060" opacity="0.9"/>
+              <rect x="122" y="62" width="56" height="22" fill="#18C070"/>
+              <rect x="130" y="46" width="40" height="18" fill="#20A060"/>
+              <polygon points="150,30 170,46 130,46" fill="#18C070"/>
+              <circle cx="150" cy="25" r="6" fill="#F0C040"/>
+              <rect x="130" y="120" width="40" height="40" fill="#003020"/>
+              <path d="M130 120 Q150 105 170 120" fill="#20A060"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="post-meta"><span>Kerala</span> · Ancient</div>
+            <h3>Padmanabhaswamy Temple, Thiruvananthapuram</h3>
+            <p>Home to the world's wealthiest treasure vault, this magnificent Vishnu temple blends Keralan and Dravidian architectural styles. The reclining Vishnu idol here is nearly 5.5 metres long.</p>
+            <br><a href="#" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="post-card">
+          <div class="card-img" style="background: linear-gradient(135deg,#1a1000,#5a3a00);">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="180" fill="#1a0e00"/>
+              <rect x="0" y="150" width="300" height="30" fill="#2a1a00"/>
+              <!-- Brihadeeswarar style -->
+              <rect x="110" y="60" width="80" height="120" fill="#B8820A" opacity="0.9"/>
+              <rect x="118" y="45" width="64" height="18" fill="#D09010"/>
+              <rect x="126" y="32" width="48" height="15" fill="#B8820A"/>
+              <rect x="134" y="20" width="32" height="13" fill="#D09010"/>
+              <rect x="140" y="10" width="20" height="11" fill="#B8820A"/>
+              <ellipse cx="150" cy="6" rx="12" ry="7" fill="#F0C040"/>
+              <rect x="140" y="130" width="20" height="40" fill="#0a0800"/>
+              <path d="M140 130 Q150 115 160 130" fill="#C8960C"/>
+              <rect x="60" y="120" width="50" height="60" fill="#9A6B08" opacity="0.8"/>
+              <polygon points="85,100 110,120 60,120" fill="#B8820A"/>
+              <rect x="190" y="120" width="50" height="60" fill="#9A6B08" opacity="0.8"/>
+              <polygon points="215,100 240,120 190,120" fill="#B8820A"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="post-meta"><span>Tamil Nadu</span> · 1010 CE</div>
+            <h3>Brihadeeswarar Temple, Thanjavur</h3>
+            <p>A UNESCO World Heritage Site built by Chola king Rajendra I. The 66-metre vimana (tower) is one of the tallest in the world, built using interlocking granite blocks — with no mortar.</p>
+            <br><a href="#" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="post-card">
+          <div class="card-img" style="background: linear-gradient(135deg,#200030,#500060);">
+            <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="300" height="180" fill="#180028"/>
+              <rect x="0" y="155" width="300" height="25" fill="#280038"/>
+              <!-- Shiva lingam style temple -->
+              <ellipse cx="150" cy="80" rx="35" ry="60" fill="#8040C0" opacity="0.85"/>
+              <ellipse cx="150" cy="78" rx="32" ry="55" fill="#9050D0" opacity="0.7"/>
+              <!-- Base -->
+              <rect x="100" y="130" width="100" height="50" fill="#6030A0" opacity="0.9"/>
+              <rect x="90" y="125" width="120" height="12" fill="#9050D0" opacity="0.8"/>
+              <!-- Top -->
+              <ellipse cx="150" cy="22" rx="14" ry="8" fill="#C080FF"/>
+              <!-- Flags -->
+              <rect x="148" y="10" width="3" height="15" fill="#FFD700"/>
+              <polygon points="151,10 168,14 151,18" fill="#FF8000"/>
+              <!-- Pillars -->
+              <rect x="100" y="130" width="10" height="50" fill="#7840B0"/>
+              <rect x="190" y="130" width="10" height="50" fill="#7840B0"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="post-meta"><span>Uttar Pradesh</span> · Ancient</div>
+            <h3>Kashi Vishwanath Temple, Varanasi</h3>
+            <p>One of the twelve Jyotirlingas, dedicated to Lord Shiva. Located in the world's oldest living city, Varanasi, this temple stands on the banks of the sacred Ganges. The gold-plated spire is iconic.</p>
+            <br><a href="#" class="read-more">Read More →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Search Temples</div>
+      <div class="search-bar">
+        <input type="text" placeholder="Temple name, deity, state…">
+        <button>🔍</button>
+      </div>
+    </div>
+
+    <div class="sidebar-widget quote-widget">
+      <p class="quote-text">Where the sacred stone speaks, and the bell's echo carries prayers skyward — that is where the divine waits.</p>
+      <div class="quote-source">— Ancient Agama Text</div>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Popular Temples</div>
+      <ul class="popular-list">
+        <li>
+          <span class="pop-num">01</span>
+          <div class="pop-title"><a href="#">Tirumala Venkateswara</a><div class="pop-loc">Tirupati, Andhra Pradesh</div></div>
+        </li>
+        <li>
+          <span class="pop-num">02</span>
+          <div class="pop-title"><a href="#">Meenakshi Amman</a><div class="pop-loc">Madurai, Tamil Nadu</div></div>
+        </li>
+        <li>
+          <span class="pop-num">03</span>
+          <div class="pop-title"><a href="#">Somnath Temple</a><div class="pop-loc">Prabhas Patan, Gujarat</div></div>
+        </li>
+        <li>
+          <span class="pop-num">04</span>
+          <div class="pop-title"><a href="#">Kedarnath Temple</a><div class="pop-loc">Rudraprayag, Uttarakhand</div></div>
+        </li>
+        <li>
+          <span class="pop-num">05</span>
+          <div class="pop-title"><a href="#">Golden Temple (Harmandir Sahib)</a><div class="pop-loc">Amritsar, Punjab</div></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <div class="widget-title">Categories</div>
+      <div class="cat-list">
+        <a href="#" class="cat-tag">Shaivite</a>
+        <a href="#" class="cat-tag">Vaishnavite</a>
+        <a href="#" class="cat-tag">Shakti Peethas</a>
+        <a href="#" class="cat-tag">Jyotirlinga</a>
+        <a href="#" class="cat-tag">South India</a>
+        <a href="#" class="cat-tag">North India</a>
+        <a href="#" class="cat-tag">Cave Temples</a>
+        <a href="#" class="cat-tag">UNESCO Sites</a>
+        <a href="#" class="cat-tag">Char Dham</a>
+        <a href="#" class="cat-tag">Ancient</a>
+      </div>
+    </div>
+
+    <div class="sidebar-widget" id="festivals">
+      <div class="widget-title">Upcoming Festivals</div>
+      <ul class="festival-list">
+        <li>
+          <div class="fest-date">JUL<br>9</div>
+          <div>Rath Yatra — Puri, Odisha</div>
+        </li>
+        <li>
+          <div class="fest-date">AUG<br>16</div>
+          <div>Janmashtami — Mathura, UP</div>
+        </li>
+        <li>
+          <div class="fest-date">SEP<br>2</div>
+          <div>Ganesh Chaturthi — Maharashtra</div>
+        </li>
+        <li>
+          <div class="fest-date">OCT<br>1</div>
+          <div>Navratri — Pan India</div>
+        </li>
+        <li>
+          <div class="fest-date">NOV<br>5</div>
+          <div>Karthigai Deepam — Tiruvannamalai</div>
+        </li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div><!-- /.site-wrapper -->
+
+<!-- ══ FOOTER ══ -->
+<footer id="about">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Smart Temple Hub</h4>
+      <p>Your complete digital guide to India's sacred temples. We cover history, architecture, mythology, rituals, and travel information for thousands of temples across the subcontinent.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">South Indian Temples</a></li>
+        <li><a href="#">North Indian Temples</a></li>
+        <li><a href="#">12 Jyotirlingas</a></li>
+        <li><a href="#">51 Shakti Peethas</a></li>
+        <li><a href="#">108 Divya Desams</a></li>
+        <li><a href="#">Temple Architecture Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>States</h4>
+      <ul>
+        <li><a href="#">Andhra Pradesh</a></li>
+        <li><a href="#">Tamil Nadu</a></li>
+        <li><a href="#">Kerala</a></li>
+        <li><a href="#">Karnataka</a></li>
+        <li><a href="#">Uttar Pradesh</a></li>
+        <li><a href="#">Rajasthan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">About the Blog</a></li>
+        <li><a href="#">Submit a Temple</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Smart Temple Hub · All rights reserved</span>
+    <span>ॐ नमः शिवाय · हरे राम हरे कृष्ण</span>
+  </div>
+</footer>
+
+<script>
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
